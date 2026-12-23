@@ -93,21 +93,25 @@ PARCEL_GEOMETRY_PARQUET = (
 #               The maximum Dwelling Units per Acre (DUA), Floor Area Ratio (FAR), 
 #               or building height allowed by zoning.
 #   HS, HT, HM, OF, HO, SC, IL, IW, IH, RS, RB, MR, MT, ME
-#               Building type codes allowed by this zoning. 
-#                 HS  Single Family Housing       (Residential)
-#                 HT  Townhouse                   (Residential)
-#                 HM  Multifamily Housing         (Residential)
-#                 OF  Office                      (Office)
-#                 HO  Hotel                       (Hotel)
-#                 SC  School                      (School)
-#                 IL  Light Industrial            (Industrial)
-#                 IW  Warehouse                   (Industrial)
-#                 IH  Heavy Industrial            (Industrial)
-#                 RS  Retail                      (Retail)
-#                 RB  Retail Big Box              (Retail)
-#                 MR  Mixed Use Residential       (Residential)
-#                 MT  Mixed Use, retail-anchored  (Retail)
-#                 ME  Mixed Use Employment        (Office)
+#               Building type codes allowed by this zoning (each one is also its
+#               own top-level "building_category" in the source lookup below).
+#               Per MTC's official UrbanSim Building Types lookup:
+#               https://data.bayareametro.gov/Equivalencies/UrbanSim-Building-Types/a6fp-zvby
+#                 HS  single family residential
+#                 HT  townhomes
+#                 HM  multi family residential
+#                 OF  office
+#                 HO  hotel
+#                 SC  k12 school
+#                 IL  light industrial
+#                 IW  warehouse or logistics
+#                 IH  heavy industrial
+#                 RS  retail general
+#                 RB  retail big box or regional
+#                 MR  mixed use residential focused
+#                 MT  mixed use industrial focused -- "not used much" per the
+#                     lookup's own comments
+#                 ME  mixed use employment focused
 OUTPUT_COLUMNS = [
     "parcel_id", "county", "juris_id", "zoning_id", "zoning",
     "max_dua", "max_far", "max_height",
